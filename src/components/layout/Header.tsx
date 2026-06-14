@@ -12,6 +12,7 @@ import { searchTools, SearchResult } from '@/lib/utils/search';
 import { getToolContent } from '@/config/tool-content';
 import { getAllTools } from '@/config/tools';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { QuitAppButton } from '@/components/layout/QuitAppButton';
 
 export interface HeaderProps {
   locale: Locale;
@@ -330,6 +331,10 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
             {/* Theme Toggle */}
             <ThemeToggle />
 
+            <div className="hidden sm:block">
+              <QuitAppButton />
+            </div>
+
             {/* Language Selector placeholder */}
             <div id="language-selector-slot" />
 
@@ -372,6 +377,11 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                   </Link>
                 </li>
               ))}
+              <li>
+                <div className="px-4 py-2">
+                  <QuitAppButton className="inline-flex w-full justify-center" />
+                </div>
+              </li>
               {/* GitHub Link in Mobile Menu */}
               <li>
                 <a

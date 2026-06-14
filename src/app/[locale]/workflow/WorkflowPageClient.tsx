@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Home, Wrench, HelpCircle, FileText, GitBranch } from 'lucide-react';
 import { type Locale } from '@/lib/i18n/config';
+import { QuitAppButton } from '@/components/layout/QuitAppButton';
 
 // 动态导入 WorkflowEditor 以避免 SSR 问题（ReactFlow 需要 window 对象）
 const WorkflowEditor = dynamic(
@@ -97,6 +98,7 @@ export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) 
                         <HelpCircle className="w-3.5 h-3.5" />
                         <span className="hidden md:inline">{t('navigation.faq')}</span>
                     </Link>
+                    <QuitAppButton className="inline-flex" />
                 </nav>
             </header>
 

@@ -1,5 +1,6 @@
 // Layout Components
 export { Header, type HeaderProps } from './Header';
+export { QuitAppButton } from './QuitAppButton';
 export { Footer, type FooterProps } from './Footer';
 export { Navigation, type NavigationProps } from './Navigation';
 export { MobileMenu, type MobileMenuProps } from './MobileMenu';

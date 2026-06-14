@@ -94,6 +94,14 @@
       "clearAll": "Clear All",
       "processedWith": "Processed with"
     },
+    "app": {
+      "quit": "Quit App",
+      "quitConfirm": "Stop the server and quit PDFCraft?",
+      "quitSuccess": "Server stopped. You can close this tab.",
+      "quitting": "Shutting down...",
+      "quitFailed": "Could not stop the server. Use Ctrl+C in the terminal.",
+      "quitUnavailable": "Quit unavailable. Run npm run dev to start the server."
+    },
     "savedProjects": {
       "title": "Saved Projects",
       "empty": "No saved projects",

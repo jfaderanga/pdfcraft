@@ -89,6 +89,23 @@ const nextConfig = {
   // Trailing slash for static hosting compatibility
   trailingSlash: true,
 
+  async rewrites() {
+    if (process.env.NODE_ENV === 'development') {
+      return [
+        {
+          source: '/__app/health/',
+          destination: 'http://127.0.0.1:9090/health',
+        },
+        {
+          source: '/__app/shutdown/',
+          destination: 'http://127.0.0.1:9090/shutdown',
+        },
+      ];
+    }
+
+    return [];
+  },
+
   // Strict mode for better development experience
   reactStrictMode: true,
 

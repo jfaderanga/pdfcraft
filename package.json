@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "node scripts/dev-with-quit.mjs",
+    "dev:next": "next dev --turbopack",
     "tauri": "tauri",
     "dev:tauri": "TAURI_ENV=true tauri dev",
     "build:tauri": "TAURI_ENV=true tauri build",
