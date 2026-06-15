@@ -1,12 +1,20 @@
 #!/bin/bash
 set -uo pipefail
 
-ROOT="/Users/jaysonf/Projects/git/personal/pdfcraft"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 LOG="$HOME/Library/Logs/pdfcraft-dev.log"
 PORT="${PDFCRAFT_PORT:-3000}"
 URL="http://127.0.0.1:${PORT}"
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+export PORT
+
+NPM="$(command -v npm || true)"
+if [[ -z "$NPM" ]]; then
+  echo "npm not found in PATH" >&2
+  exit 1
+fi
 
 mkdir -p "$(dirname "$LOG")"
 cd "$ROOT"
@@ -30,14 +38,16 @@ if pgrep -f "dev-with-quit.mjs" >/dev/null 2>&1; then
     fi
     sleep 2
   done
+  /usr/bin/open "$URL"
+  exit 0
 fi
 
 {
   echo "===== $(date) ====="
-  echo "Starting PDFCraft dev server..."
+  echo "Starting PDFCraft dev server in $ROOT..."
 } >>"$LOG"
 
-nohup /opt/homebrew/bin/npm run dev >>"$LOG" 2>&1 &
+nohup "$NPM" run dev >>"$LOG" 2>&1 &
 echo $! >>"$LOG"
 
 for _ in $(seq 1 90); do
